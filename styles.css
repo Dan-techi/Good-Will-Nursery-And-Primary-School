@@ -129,7 +129,7 @@ h1, h2, h3 { font-family: "Manrope", sans-serif; }
 .footer-main { max-width: 1190px; margin: 0 auto; padding: 48px 30px 42px; display: grid; grid-template-columns: minmax(250px, 1.7fr) repeat(3, minmax(120px, .65fr)); gap: 38px; }
 .footer-about { max-width: 330px; }
 .footer-brand { display: inline-flex; align-items: center; gap: 12px; color: white; }
-.footer-brand-mark { width: 58px; height: 62px; object-fit: contain; }
+.footer-brand-mark { width: 58px; height: 62px; object-fit: contain; background: white; }
 .footer-brand strong { display: block; max-width: 240px; font: 700 13px/1.35 Georgia, "Times New Roman", serif; }
 .footer-brand small { display: block; margin-top: 4px; color: #f8d9d2; font: 700 9px "DM Sans", sans-serif; letter-spacing: 1.5px; text-transform: uppercase; }
 .footer-about > p { max-width: 280px; margin: 18px 0 0; color: #d8e8df; font-size: 12px; line-height: 1.7; }
