@@ -113,18 +113,28 @@ export function Header() {
           onClick={() => setMenuOpen(false)}
         />
         <nav id="mobile-primary-nav" ref={mobileNavRef} className="mobile-nav-drawer" aria-label="Mobile navigation">
-          {navigationLinks.map(([to, label]) => (
-            <NavLink
-              key={to}
-              to={to}
-              end={to === "/"}
-              className={({ isActive }) => (isActive ? "active" : undefined)}
-              onClick={() => setMenuOpen(false)}
-              tabIndex={menuOpen ? 0 : -1}
-            >
-              {label}
-            </NavLink>
-          ))}
+          <div className="mobile-nav-links">
+            {navigationLinks.filter(([to]) => to !== "/contact").map(([to, label]) => (
+              <NavLink
+                key={to}
+                to={to}
+                end={to === "/"}
+                className={({ isActive }) => (isActive ? "active" : undefined)}
+                onClick={() => setMenuOpen(false)}
+                tabIndex={menuOpen ? 0 : -1}
+              >
+                {label}
+              </NavLink>
+            ))}
+          </div>
+          <NavLink
+            to="/contact"
+            className={({ isActive }) => `mobile-nav-contact${isActive ? " active" : ""}`}
+            onClick={() => setMenuOpen(false)}
+            tabIndex={menuOpen ? 0 : -1}
+          >
+            Contact Us
+          </NavLink>
         </nav>
       </div>
     </>
