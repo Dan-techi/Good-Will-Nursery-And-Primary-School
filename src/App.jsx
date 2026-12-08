@@ -52,16 +52,6 @@ function App() {
             />
           }
         />
-        <Route
-          path="/gallery"
-          element={
-            <SchoolInfoPage
-              title="Gallery"
-              eyebrow="MOMENTS AT GOODWILL"
-              description="Photos and moments from school life will be featured here."
-            />
-          }
-        />
         <Route path="/contact" element={<Contact />} />
         <Route path="*" element={<Home />} />
       </Routes>

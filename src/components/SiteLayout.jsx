@@ -20,13 +20,16 @@ export function Header() {
         </span>
       </Link>
       <button
-        className="menu-toggle"
+        className={`menu-toggle${menuOpen ? " is-open" : ""}`}
         type="button"
+        aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"}
         aria-expanded={menuOpen}
         aria-controls="primary-nav"
         onClick={() => setMenuOpen((open) => !open)}
       >
-        Menu
+        <span aria-hidden="true" />
+        <span aria-hidden="true" />
+        <span aria-hidden="true" />
       </button>
       <nav id="primary-nav" className={`primary-nav${menuOpen ? " is-open" : ""}`} aria-label="Main navigation">
         {[
@@ -35,7 +38,6 @@ export function Header() {
           ["/programmes", "Our Programmes"],
           ["/admissions", "Admissions"],
           ["/news-events", "News & Events"],
-          ["/gallery", "Gallery"],
           ["/contact", "Contact"],
         ].map(([to, label]) => (
           <NavLink
@@ -87,7 +89,6 @@ export function Footer() {
         <div className="footer-column">
           <h2>School Life</h2>
           <Link to="/news-events">News &amp; Events</Link>
-          <Link to="/gallery">Gallery</Link>
           <Link to="/contact">Contact</Link>
         </div>
 

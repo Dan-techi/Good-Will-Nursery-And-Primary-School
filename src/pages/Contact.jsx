@@ -27,6 +27,15 @@ export default function Contact() {
   return (
     <main className="contact-page">
       <section className="contact-hero">
+        <svg className="contact-hero-art" viewBox="0 0 1440 320" preserveAspectRatio="none" aria-hidden="true">
+          <path className="contact-ribbon contact-ribbon-one" d="M0 0h245L35 248H0z" />
+          <path className="contact-ribbon contact-ribbon-two" d="M265 0h215L260 250H45z" />
+          <path className="contact-ribbon contact-ribbon-three" d="M720 0h205L505 260H300z" />
+          <path className="contact-ribbon contact-ribbon-four" d="M1090 0h190L850 260H655z" />
+          <path className="contact-wave-green" d="M0 255c145 16 257 44 408 30 157-15 263-16 428 1 232 24 419-35 604-145v179H0z" />
+          <path className="contact-wave-red" d="M910 286c201 1 372-47 530-143v14c-162 101-330 145-530 144z" />
+          <path className="contact-wave-white" d="M870 279c220 8 402-46 570-153v7c-170 109-351 160-570 153z" />
+        </svg>
         <div className="contact-hero-copy">
           <p className="eyebrow">GET IN TOUCH</p>
           <h1>Contact <span>Us</span></h1>
@@ -35,13 +44,12 @@ export default function Contact() {
             Whether you have a question about enrolling your child or want to learn more about our school, our team is here to help.
           </p>
         </div>
-        <span className="contact-hero-wave" aria-hidden="true" />
       </section>
 
       <div className="contact-main">
         <section className="contact-panel contact-details" aria-labelledby="contact-details-title">
           <h2 className="contact-panel-title" id="contact-details-title">Our Contact Details</h2>
-          <p className="contact-panel-intro">Choose a number to start a WhatsApp conversation with our school team.</p>
+          <p className="contact-panel-intro">Choose a number to start a WhatsApp conversation or direct call with our school team.</p>
           <div className="contact-detail-list">
             {contacts.map(({ number, whatsapp }, index) => (
               <a
