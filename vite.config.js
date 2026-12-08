@@ -6,6 +6,7 @@ if (process.platform === "win32" && !process.env.BROWSER) {
 }
 
 export default defineConfig({
+  base: "/Good-Will-Nursery-And-Primary-School/",
   plugins: [react()],
   server: {
     open: true,

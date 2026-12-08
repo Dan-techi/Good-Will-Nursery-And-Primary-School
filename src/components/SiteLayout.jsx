@@ -1,0 +1,109 @@
+import { useState } from "react";
+import { Link, NavLink } from "react-router-dom";
+
+const schoolLogo = `${import.meta.env.BASE_URL}assets/goodwill-school-logo.png`;
+
+export function Header() {
+  const [menuOpen, setMenuOpen] = useState(false);
+
+  return (
+    <header className="site-header">
+      <Link className="brand" to="/" onClick={() => setMenuOpen(false)}>
+        <img
+          className="brand-mark"
+          src={schoolLogo}
+          alt=""
+        />
+        <span>
+          Good Will Nursery And Primary School
+          <small>Shaped to Shape</small>
+        </span>
+      </Link>
+      <button
+        className="menu-toggle"
+        type="button"
+        aria-expanded={menuOpen}
+        aria-controls="primary-nav"
+        onClick={() => setMenuOpen((open) => !open)}
+      >
+        Menu
+      </button>
+      <nav id="primary-nav" className={`primary-nav${menuOpen ? " is-open" : ""}`} aria-label="Main navigation">
+        {[
+          ["/", "Home"],
+          ["/about", "About Us"],
+          ["/programmes", "Our Programmes"],
+          ["/admissions", "Admissions"],
+          ["/news-events", "News & Events"],
+          ["/gallery", "Gallery"],
+          ["/contact", "Contact"],
+        ].map(([to, label]) => (
+          <NavLink
+            key={to}
+            to={to}
+            end={to === "/"}
+            className={({ isActive }) => (isActive ? "active" : undefined)}
+            onClick={() => setMenuOpen(false)}
+          >
+            {label}
+          </NavLink>
+        ))}
+      </nav>
+      <Link className="header-cta" to="/admissions" onClick={() => setMenuOpen(false)}>
+        Apply Now <span aria-hidden="true">→</span>
+      </Link>
+    </header>
+  );
+}
+
+export function Footer() {
+  return (
+    <footer className="site-footer">
+      <div className="footer-main">
+        <div className="footer-about">
+          <Link className="footer-brand" to="/">
+            <img
+              className="footer-brand-mark"
+              src={schoolLogo}
+              alt=""
+            />
+            <span>
+              <strong>Good Will Nursery And Primary School</strong>
+              <small>Shaped to Shape</small>
+            </span>
+          </Link>
+          <p>
+            Nurturing young minds today, for a brighter tomorrow.
+          </p>
+        </div>
+
+        <div className="footer-column">
+          <h2>Explore</h2>
+          <Link to="/about">About Us</Link>
+          <Link to="/programmes">Our Programmes</Link>
+          <Link to="/admissions">Admissions</Link>
+        </div>
+
+        <div className="footer-column">
+          <h2>School Life</h2>
+          <Link to="/news-events">News &amp; Events</Link>
+          <Link to="/gallery">Gallery</Link>
+          <Link to="/contact">Contact</Link>
+        </div>
+
+        <div className="footer-column footer-cta">
+          <h2>Join Our School</h2>
+          <p>Take the next step in your child's learning journey.</p>
+          <Link className="footer-action" to="/admissions">
+            Apply Now <span aria-hidden="true">→</span>
+          </Link>
+        </div>
+      </div>
+
+      <div className="footer-bottom">
+        <span>© {new Date().getFullYear()} Good Will Nursery And Primary School</span>
+        <span>All rights reserved</span>
+      </div>
+    </footer>
+  );
+}
