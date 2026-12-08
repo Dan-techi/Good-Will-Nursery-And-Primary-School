@@ -1,6 +1,7 @@
 import { useEffect } from "react";
 import { Route, Routes } from "react-router-dom";
 import About from "./pages/About.jsx";
+import Contact from "./pages/Contact.jsx";
 import Home from "./pages/Home.jsx";
 import Staff from "./pages/Staff.jsx";
 import Students from "./pages/Students.jsx";
@@ -61,16 +62,7 @@ function App() {
             />
           }
         />
-        <Route
-          path="/contact"
-          element={
-            <SchoolInfoPage
-              title="Contact"
-              eyebrow="GET IN TOUCH"
-              description="School contact details and enquiry information will be shared here."
-            />
-          }
-        />
+        <Route path="/contact" element={<Contact />} />
         <Route path="*" element={<Home />} />
       </Routes>
       <Footer />
