@@ -38,7 +38,7 @@ button, input { font: inherit; }
 .brand { flex-shrink: 0; display: inline-flex; gap: 13px; align-items: center; font: 700 16px Georgia, "Times New Roman", serif; letter-spacing: -.3px; color: var(--green-dark); white-space: nowrap; }
 .brand > span { padding-left: 22px; border-left: 1px solid var(--green-dark); }
 .brand small { display: block; margin-top: 3px; color: var(--red); font: 700 10px "DM Sans", sans-serif; letter-spacing: 1.6px; text-transform: uppercase; }
-.brand-mark { width: 100px; height: 76px; display: block; object-fit: contain; }
+.brand-mark { width: 88px; height: 86px; display: block; object-fit: cover; clip-path: inset(0 0 14%); }
 .primary-nav { display: flex; gap: clamp(8px, 1.3vw, 18px); align-items: center; color: #202820; font-size: 11px; font-weight: 700; }
 .primary-nav a { padding: 12px 0; transition: color .2s; }
 .primary-nav a:hover, .primary-nav a.active { color: var(--green); }
@@ -129,7 +129,7 @@ h1, h2, h3 { font-family: "Manrope", sans-serif; }
 .footer-main { max-width: 1190px; margin: 0 auto; padding: 48px 30px 42px; display: grid; grid-template-columns: minmax(250px, 1.7fr) repeat(3, minmax(120px, .65fr)); gap: 38px; }
 .footer-about { max-width: 330px; }
 .footer-brand { display: inline-flex; align-items: center; gap: 12px; color: white; }
-.footer-brand-mark { width: 58px; height: 62px; object-fit: contain; }
+.footer-brand-mark { width: 58px; height: 62px; object-fit: contain; background: white; }
 .footer-brand strong { display: block; max-width: 240px; font: 700 13px/1.35 Georgia, "Times New Roman", serif; }
 .footer-brand small { display: block; margin-top: 4px; color: #f8d9d2; font: 700 9px "DM Sans", sans-serif; letter-spacing: 1.5px; text-transform: uppercase; }
 .footer-about > p { max-width: 280px; margin: 18px 0 0; color: #d8e8df; font-size: 12px; line-height: 1.7; }
@@ -236,7 +236,7 @@ td:first-child { font-weight: 600; }
   .brand { gap: 5px; font-size: 12px; }
   .brand > span { padding-left: 6px; }
   .brand small { font-size: 7px; letter-spacing: .8px; }
-  .brand-mark { width: 68px; height: 48px; }
+  .brand-mark { width: 52px; height: 52px; }
   .header-cta { display: none; }
   .site-header { gap: 10px; }
   .menu-toggle { display: inline-flex; padding: 8px 11px; border: 1px solid var(--line); border-radius: 5px; background: transparent; color: var(--green); font-size: 12px; font-weight: 600; }
@@ -272,7 +272,7 @@ td:first-child { font-weight: 600; }
   .site-header { padding-right: 22px; padding-left: 22px; gap: 12px; }
   .brand { gap: 8px; font-size: 16px; }
   .brand > span { padding-left: 10px; }
-  .brand-mark { width: 76px; height: 58px; }
+  .brand-mark { width: 54px; height: 54px; }
   .primary-nav { gap: 10px; font-size: 10px; }
   .header-cta { min-height: 36px; padding: 0 11px; gap: 8px; font-size: 10px; }
 }
