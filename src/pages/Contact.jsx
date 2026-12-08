@@ -107,16 +107,6 @@ export default function Contact() {
         </section>
       </div>
 
-      <section className="contact-help-strip">
-        <span className="contact-help-mark" aria-hidden="true">GW</span>
-        <div className="contact-help-copy">
-          <h2>Need immediate assistance?</h2>
-          <p>Message our school team on WhatsApp. We're always happy to help.</p>
-        </div>
-        <a href={contacts[1].whatsapp} target="_blank" rel="noreferrer">
-          <span aria-hidden="true">↗</span> Chat on WhatsApp
-        </a>
-      </section>
     </main>
   );
 }
