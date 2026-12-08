@@ -1,11 +1,7 @@
 const contacts = [
-  { number: "0760402960", tel: "+256760402960" },
-  {
-    number: "0753515085",
-    tel: "+256753515085",
-    whatsapp: "https://wa.me/256753515085",
-  },
-  { number: "0746549215", tel: "+256746549215" },
+  { number: "0760402960", whatsapp: "https://wa.me/256760402960" },
+  { number: "0753515085", whatsapp: "https://wa.me/256753515085" },
+  { number: "0746549215", whatsapp: "https://wa.me/256746549215" },
 ];
 
 export default function Contact() {
@@ -18,8 +14,13 @@ export default function Contact() {
           <p className="contact-hero-description">
             Whether you have a question about admissions or school life, our team is ready to help.
           </p>
-          <a className="contact-hero-link" href={`tel:${contacts[0].tel}`}>
-            Call the school <span aria-hidden="true">→</span>
+          <a
+            className="contact-hero-link"
+            href={contacts[0].whatsapp}
+            target="_blank"
+            rel="noreferrer"
+          >
+            Message us on WhatsApp <span aria-hidden="true">→</span>
           </a>
         </div>
         <aside className="contact-hero-panel">
@@ -36,31 +37,26 @@ export default function Contact() {
             <p className="eyebrow">DIRECT CONTACT</p>
             <h2>Choose how to connect</h2>
           </div>
-          <p>Call any of our school numbers. The second line is also available on WhatsApp.</p>
+          <p>Choose any number to start a WhatsApp conversation with the school.</p>
         </div>
         <div className="contact-grid">
-          {contacts.map(({ number, tel, whatsapp }, index) => (
-            <article className={`contact-card${whatsapp ? " contact-card-featured" : ""}`} key={number}>
+          {contacts.map(({ number, whatsapp }, index) => (
+            <article className={`contact-card${index === 1 ? " contact-card-featured" : ""}`} key={number}>
               <div className="contact-card-top">
                 <span className="contact-card-index">{String(index + 1).padStart(2, "0")}</span>
-                <p className="contact-card-label">{whatsapp ? "CALL OR WHATSAPP" : "SCHOOL PHONE"}</p>
+                <p className="contact-card-label">WHATSAPP CONTACT</p>
               </div>
-              <a className="contact-phone" href={`tel:${tel}`}>{number}</a>
-              <p className="contact-card-description">Speak directly with the school team.</p>
+              <a className="contact-phone" href={whatsapp} target="_blank" rel="noreferrer">{number}</a>
+              <p className="contact-card-description">Tap to start a WhatsApp chat with the school.</p>
               <div className="contact-card-actions">
-                <a className="contact-call" href={`tel:${tel}`}>
-                  Call now <span aria-hidden="true">→</span>
+                <a
+                  className="contact-whatsapp"
+                  href={whatsapp}
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  Message on WhatsApp <span aria-hidden="true">↗</span>
                 </a>
-                {whatsapp && (
-                  <a
-                    className="contact-whatsapp"
-                    href={whatsapp}
-                    target="_blank"
-                    rel="noreferrer"
-                  >
-                    WhatsApp <span aria-hidden="true">↗</span>
-                  </a>
-                )}
               </div>
             </article>
           ))}

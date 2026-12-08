@@ -135,8 +135,7 @@ h1, h2, h3 { font-family: "Manrope", sans-serif; }
 .contact-phone:hover { color: var(--green); }
 .contact-card-description { margin: 8px 0 19px; color: var(--muted); font-size: 11px; line-height: 1.6; }
 .contact-card-actions { margin-top: auto; display: flex; flex-wrap: wrap; gap: 8px; }
-.contact-call, .contact-whatsapp { min-height: 36px; padding: 0 12px; display: inline-flex; align-items: center; gap: 11px; border: 1px solid var(--green-dark); border-radius: 20px; color: var(--green-dark); font-size: 10px; font-weight: 700; }
-.contact-call:hover { background: var(--green-dark); color: white; }
+.contact-whatsapp { min-height: 36px; padding: 0 12px; display: inline-flex; align-items: center; gap: 11px; border: 1px solid var(--green-dark); border-radius: 20px; color: var(--green-dark); font-size: 10px; font-weight: 700; }
 .contact-whatsapp { background: var(--green-dark); color: white; }
 .contact-whatsapp:hover { background: var(--green); border-color: var(--green); color: white; }
 .art-sun { position: absolute; width: 205px; height: 205px; top: 3px; right: 40px; border-radius: 50%; background: #e9bd89; }
