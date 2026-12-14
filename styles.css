@@ -68,18 +68,24 @@ button, input { font: inherit; }
     linear-gradient(130deg, #f3fbf5 0%, #fff 50%, #f8fcf8 100%);
   pointer-events: none;
 }
-.hero-copy { position: relative; z-index: 1; width: 100%; transform: translateY(20px); }
+.hero-copy { position: relative; z-index: 1; width: 100%; transform: translateY(20px); animation: hero-copy-enter .75s ease-out both; }
 .eyebrow { margin: 0 0 13px; color: var(--green); font-size: 10px; font-weight: 700; letter-spacing: 1.65px; }
 .hero .eyebrow { color: var(--green); }
-.hero-eyebrow { font-size: 12px; letter-spacing: 4px; text-transform: uppercase; }
+.hero-eyebrow { font-size: 12px; letter-spacing: 4px; text-transform: uppercase; animation: hero-item-enter .6s .12s ease-out both; }
 h1, h2, h3, p { margin-top: 0; }
 h1, h2, h3 { font-family: "Manrope", sans-serif; }
 .hero h1 { max-width: 600px; margin-bottom: 3px; font: 700 clamp(38px, 3.8vw, 54px)/.96 "Manrope", sans-serif; letter-spacing: -1.4px; }
-.hero h1 span, .hero h1 strong { display: block; }
+.hero h1 span, .hero h1 strong { display: block; animation: hero-title-reveal .8s cubic-bezier(.2,.8,.2,1) both; }
+.hero h1 strong { animation-delay: .16s; }
 .hero h1 strong { color: var(--red); font-weight: 700; }
-.hero-motto { width: fit-content; margin: 10px 0 12px; color: var(--green-dark); font: italic 700 23px "Manrope", sans-serif; }
-.hero-text { max-width: 435px; margin-bottom: 19px; color: #354c3f; font: 18px/1.45 "DM Sans", sans-serif; }
+.hero-motto { width: fit-content; margin: 10px 0 12px; color: var(--green-dark); font: italic 700 23px "Manrope", sans-serif; animation: hero-item-enter .65s .38s ease-out both; }
+.hero-text { max-width: 435px; margin-bottom: 19px; color: #354c3f; font: 18px/1.45 "DM Sans", sans-serif; animation: hero-item-enter .65s .48s ease-out both; }
 .hero-actions { display: flex; align-items: center; gap: 12px; }
+.hero-actions .button { animation: hero-item-enter .65s .58s ease-out both; }
+.hero-actions .button:nth-child(2) { animation-delay: .7s; }
+.hero-actions .button span { display: inline-block; transition: transform .2s ease; }
+.hero-actions .button:hover span,
+.hero-actions .button:focus-visible span { transform: translateX(4px); }
 .button { min-height: 43px; padding: 0 17px; display: inline-flex; justify-content: center; align-items: center; gap: 17px; border: 1px solid transparent; border-radius: 6px; cursor: pointer; font-size: 12px; font-weight: 700; white-space: nowrap; transition: background .2s, color .2s, border-color .2s; }
 .button-light { border-radius: 24px; background: var(--green-dark); color: white; }
 .button-light:hover { background: var(--green); }
@@ -87,15 +93,68 @@ h1, h2, h3 { font-family: "Manrope", sans-serif; }
 .text-link:hover { text-decoration: underline; }
 .button-outline { border-color: var(--green-dark); border-radius: 24px; color: var(--green-dark); background: rgba(255,255,255,.82); }
 .button-outline:hover { border-color: var(--green); color: var(--green); background: white; }
-.hero-emblem { position: relative; z-index: 1; display: grid; place-items: center; transform: translate(-45px, -35px); }
+.hero-emblem { --hero-orbit-radius: 154px; position: relative; z-index: 1; display: grid; place-items: center; transform: translate(-45px, -35px); animation: hero-emblem-enter .85s .12s ease-out both; }
+.hero-emblem::before { position: absolute; z-index: -1; top: 43%; left: 50%; width: 308px; aspect-ratio: 1; border: 1px solid rgba(2,137,70,.17); border-radius: 50%; content: ""; pointer-events: none; animation: hero-halo-pulse 5s ease-in-out infinite; }
+.hero-emblem::after { position: absolute; z-index: 2; top: 43%; left: 50%; width: 10px; height: 10px; border: 2px solid white; border-radius: 50%; background: var(--red); box-shadow: 0 0 0 4px rgba(237,28,36,.12); content: ""; pointer-events: none; animation: hero-orbit 12s linear infinite; }
 .hero-emblem-mark { width: 290px; height: 258px; overflow: hidden; }
-.hero-emblem-mark img { display: block; width: 290px; max-width: none; height: auto; mix-blend-mode: multiply; }
+.hero-emblem-mark img { display: block; width: 290px; max-width: none; height: auto; mix-blend-mode: multiply; animation: hero-mark-float 5s 1s ease-in-out infinite; }
 .hero-emblem-motto { margin: 0; color: var(--red); font: 800 29px/1.1 "Manrope", sans-serif; text-align: center; text-transform: uppercase; }
-.hero-swoosh { position: absolute; z-index: 0; top: 0; right: 0; width: 27%; height: 100%; pointer-events: none; }
+.hero-swoosh { position: absolute; z-index: 0; top: 0; right: 0; width: 27%; height: 100%; pointer-events: none; animation: hero-swoosh-drift 9s ease-in-out infinite; }
 .hero-swoosh-green { fill: var(--green-dark); }
 .hero-swoosh-red { fill: var(--red); }
 .hero-wave { position: absolute; z-index: 2; right: -2%; bottom: -1px; left: -2%; height: 94px; background: var(--green-dark); clip-path: polygon(0 14%, 11% 50%, 25% 63%, 39% 39%, 53% 56%, 68% 63%, 82% 40%, 100% 9%, 100% 100%, 0 100%); pointer-events: none; }
 .hero-wave::after { position: absolute; inset: 0 0 auto; height: 12px; content: ""; background: linear-gradient(90deg, transparent 0 77%, var(--red) 89% 100%); clip-path: polygon(0 0, 100% 0, 100% 100%, 78% 100%, 100% 0); }
+@keyframes hero-copy-enter {
+  from { opacity: 0; translate: 0 16px; }
+  to { opacity: 1; translate: 0 0; }
+}
+@keyframes hero-emblem-enter {
+  from { opacity: 0; translate: 0 14px; }
+  to { opacity: 1; translate: 0 0; }
+}
+@keyframes hero-item-enter {
+  from { opacity: 0; translate: 0 12px; }
+  to { opacity: 1; translate: 0 0; }
+}
+@keyframes hero-title-reveal {
+  from { opacity: 0; clip-path: inset(0 0 100%); translate: 0 14px; }
+  to { opacity: 1; clip-path: inset(0); translate: 0 0; }
+}
+@keyframes hero-mark-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-7px); }
+}
+@keyframes hero-halo-pulse {
+  0%, 100% { opacity: .45; box-shadow: 0 0 0 0 rgba(2,137,70,0); }
+  50% { opacity: .9; box-shadow: 0 0 28px 2px rgba(2,137,70,.08); }
+}
+@keyframes hero-orbit {
+  from { transform: translate(-50%, -50%) rotate(0deg) translateX(var(--hero-orbit-radius)); }
+  to { transform: translate(-50%, -50%) rotate(360deg) translateX(var(--hero-orbit-radius)); }
+}
+@keyframes hero-swoosh-drift {
+  0%, 100% { translate: 0 0; }
+  50% { translate: 4px 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-copy,
+  .hero-eyebrow,
+  .hero h1 span,
+  .hero h1 strong,
+  .hero-motto,
+  .hero-text,
+  .hero-actions .button,
+  .hero-emblem,
+  .hero-emblem::before,
+  .hero-emblem::after,
+  .hero-emblem-mark img,
+  .hero-swoosh {
+    animation: none;
+    translate: none;
+    opacity: 1;
+  }
+  .hero-actions .button span { transition: none; }
+}
 .about-preview { max-width: 1190px; margin: 0 auto; padding: 30px 30px 44px; display: grid; grid-template-columns: 1.08fr 1.1fr 1fr; align-items: center; gap: 36px; }
 .about-preview .eyebrow { margin-bottom: 18px; text-transform: uppercase; }
 .about-preview h2 { margin: 0; color: var(--green-dark); font: 700 38px/1.12 "Manrope", sans-serif; letter-spacing: -1px; }
@@ -307,7 +366,8 @@ td:first-child { font-weight: 600; }
   .hero-swoosh { display: none; }
   .hero-copy { width: 100%; }
   .hero-copy { transform: none; }
-  .hero-emblem { transform: none; }
+  .hero-emblem { --hero-orbit-radius: min(32.5vw, 115px); transform: none; }
+  .hero-emblem::before { width: min(65vw, 230px); }
   .hero-emblem-mark { width: min(65vw, 230px); height: min(58vw, 205px); }
   .hero-emblem-mark img { width: min(65vw, 230px); }
   .hero-emblem-motto { font-size: 22px; }
