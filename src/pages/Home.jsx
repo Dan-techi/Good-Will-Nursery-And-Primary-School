@@ -8,7 +8,7 @@ export default function Home() {
       <section className="hero">
         <div className="hero-copy">
           <p className="eyebrow hero-eyebrow">Welcome to</p>
-          <h1><span>Good Will Nursery</span><strong>And Primary School</strong></h1>
+          <h1><span>Good Will Nursery</span>{" "}<strong>And Primary School</strong></h1>
           <p className="hero-motto">Shaped to Shape</p>
           <p className="hero-text">Nurturing young minds today, for a brighter tomorrow.</p>
           <div className="hero-actions">

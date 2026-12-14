@@ -71,7 +71,7 @@ button, input { font: inherit; }
 .hero-copy { position: relative; z-index: 1; width: 100%; transform: translateY(20px); animation: hero-copy-enter .75s ease-out both; }
 .eyebrow { margin: 0 0 13px; color: var(--green); font-size: 10px; font-weight: 700; letter-spacing: 1.65px; }
 .hero .eyebrow { color: var(--green); }
-.hero-eyebrow { font-size: 12px; letter-spacing: 4px; text-transform: uppercase; animation: hero-item-enter .6s .12s ease-out both; }
+.hero-eyebrow { width: 100%; font-size: 12px; letter-spacing: 4px; text-align: center; text-transform: uppercase; animation: hero-item-enter .6s .12s ease-out both; }
 h1, h2, h3, p { margin-top: 0; }
 h1, h2, h3 { font-family: "Manrope", sans-serif; }
 .hero h1 { max-width: 600px; margin-bottom: 3px; font: 700 clamp(38px, 3.8vw, 54px)/.96 "Manrope", sans-serif; letter-spacing: -1.4px; }
@@ -364,8 +364,14 @@ td:first-child { font-weight: 600; }
       linear-gradient(145deg, #f3fbf5 0%, #fff 68%);
   }
   .hero-swoosh { display: none; }
-  .hero-copy { width: 100%; }
+  .hero-copy { width: 100%; text-align: center; }
   .hero-copy { transform: none; }
+  .hero h1 { font-size: clamp(13px, 4.2vw, 32px); letter-spacing: -.5px; white-space: nowrap; }
+  .hero h1 span,
+  .hero h1 strong { display: inline-block; }
+  .hero-motto { margin-right: auto; margin-left: auto; }
+  .hero-text { margin-right: auto; margin-left: auto; }
+  .hero-actions { justify-content: center; }
   .hero-emblem { --hero-orbit-radius: min(32.5vw, 115px); transform: none; }
   .hero-emblem::before { width: min(65vw, 230px); }
   .hero-emblem-mark { width: min(65vw, 230px); height: min(58vw, 205px); }
@@ -424,9 +430,10 @@ td:first-child { font-weight: 600; }
   .contact-main { padding: 0 14px; }
   .contact-panel { padding: 19px; }
   .contact-panel-title { margin-left: 5px; padding-right: 17px; padding-left: 17px; font-size: 17px; }
-  .hero h1 { font-size: 29px; letter-spacing: -1.2px; }
   .hero-motto { font-size: 20px; }
-  .hero-actions { align-items: flex-start; flex-direction: column; gap: 10px; }
+  .hero-actions { align-items: stretch; flex-direction: row; gap: 8px; }
+  .hero-actions .button { flex: 1 1 0; min-width: 0; padding: 6px clamp(6px, 2vw, 10px); gap: 5px; font-size: clamp(8px, 2.4vw, 12px); line-height: 1.2; white-space: normal; }
+  .hero-actions .button span { flex-shrink: 0; }
   .about-preview { grid-template-columns: 1fr; gap: 20px; }
   .about-preview h2 { font-size: 30px; }
   .motto-card { grid-column: auto; }
